@@ -198,7 +198,7 @@
 
   var CHARACTERS = (typeof window !== 'undefined' && window.YIHUANYIBA_CHARACTERS) || [];
 
-  /** 可猜池:数据库里 可用 === false 的角色只做存档,不参与对局(当前 22 名全部可猜)。 */
+  /** 可猜池:数据库里 可用 === false 的角色只做存档,不参与对局(当前 24 名全部可猜)。 */
   var PLAYABLE = CHARACTERS.filter(function (c) { return c['可用'] !== false; });
   if (!PLAYABLE.length) PLAYABLE = CHARACTERS; // 兜底:字段缺失时不影响可玩性
 
