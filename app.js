@@ -12,7 +12,7 @@
  * - 联想只提供候选项,**不参与提交判定**:按回车不会把拼音当成有效猜测,
  *   必须点选候选项(或输入完整角色名/别名/英文名)后手动提交。
  *
- * 头像:数据库 avatar 字段为空时,用「属性色首字徽章」代替图片;放入图片后自动切换。
+ * 头像:数据库 avatar 字段为空、或头像图加载失败时,用「属性色首字徽章」代替图片;放入图片后自动切换。
  *
  * 数据库: window.YIHUANYIBA_CHARACTERS (见 characters.js)
  */
@@ -25,6 +25,9 @@
   var MONTH_DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
   var MAX_GUESSES = 5;
   var BIRTHDAY_CLOSE_DAYS = 15;
+  // 生日环形比较绕一圈的天数 = MONTH_DAYS 之和(非闰年 365)。
+  // 必须是 365:写成 366 会让「跨年恰好相差 15 天」的组合被算成 16 天,漏掉应有的黄色。
+  var DAYS_IN_YEAR = MONTH_DAYS.reduce(function (sum, days) { return sum + days; }, 0);
 
   // 参与「精确匹配」的属性列(值相同即绿)
   var EXACT_FIELDS = ['属性', '弧盘适配', '性别'];
@@ -100,7 +103,7 @@
     var tDay = dayOfYear(targetValue);
     // 黄色(接近):一年内相差 ≤15 天(环形,跨年也算)
     var raw = Math.abs(gDay - tDay);
-    var diff = Math.min(raw, 366 - raw);
+    var diff = Math.min(raw, DAYS_IN_YEAR - raw);
     var level = diff <= BIRTHDAY_CLOSE_DAYS ? 'close' : 'wrong';
     // 箭头:按自然年内排名(非环形)——目标在自然年里更晚(排名更靠后)= ▲,更早 = ▼
     var hint = tDay > gDay ? 'higher' : 'lower';
@@ -192,6 +195,7 @@
   YIBA.normalizeSearch = normalizeSearch;
   YIBA.matchRank = matchRank;
   YIBA.searchCharacters = searchCharacters;
+  YIBA.findCharacter = findCharacter; // 函数声明会提升,这里能安全引用
   YIBA.attrColor = attrColor;
   YIBA.EXACT_FIELDS = EXACT_FIELDS;
   YIBA.ORG_PARENT = ORG_PARENT;
@@ -252,14 +256,18 @@
   }
 
   /** 提交判定:只认角色名 / 异能别名 / 英文名的完全一致。
-   *  拼音(全拼、首字母)仅用于候选联想,不能直接提交。
+   *  归一化口径与联想完全一致(normalizeSearch:去空格 / 中点 / 连字符、v→u),
+   *  所以英文名「AKANE RIN」写成 akanerin、别名「杜伊诺·哀歌」写成杜伊诺哀歌都能提交,
+   *  不会再出现「候选条里有、按回车却被拒」的情况。
+   *  拼音(全拼、首字母)仍只参与联想,不能直接提交。
    *  未实装的角色(可用=false)不可提交。 */
   function findCharacter(input) {
-    var q = String(input || '').trim().toLowerCase();
+    var q = normalizeSearch(input);
+    if (!q) return null;
     return PLAYABLE.find(function (c) {
-      return c.nickname.toLowerCase() === q
-        || (c.alias && c.alias.toLowerCase() === q)
-        || (c.english && c.english.toLowerCase() === q);
+      return normalizeSearch(c.nickname) === q
+        || (c.alias && normalizeSearch(c.alias) === q)
+        || (c.english && normalizeSearch(c.english) === q);
     }) || null;
   }
 
@@ -271,15 +279,38 @@
     toast._timer = setTimeout(function () { el.classList.remove('show'); }, 2000);
   }
 
-  // ---------- 头像渲染:优先角色头像图,缺失时用属性色首字徽章兜底 ----------
+  // ---------- 头像渲染:优先角色头像图,缺失 / 加载失败时用属性色首字徽章兜底 ----------
+  /** 属性色首字徽章标记(字符串,与棋盘其它单元格一样走 innerHTML) */
+  function chipMarkup(cls, color, glyph) {
+    return '<span class="' + cls + '" style="--chip:' + escapeHtml(color) + '">' + escapeHtml(glyph) + '</span>';
+  }
+
+  /** 单字名(浔 / 翳)不放首字,否则徽章会和名字重复,留一个纯色块 */
+  function chipGlyph(character) {
+    return character.nickname.length > 1 ? character.nickname.charAt(0) : '';
+  }
+
   function avatarHtml(character, cls) {
-    if (character.avatar) {
-      return '<img class="' + cls + '" src="' + escapeHtml(character.avatar) + '" alt="" loading="lazy" onerror="this.remove()" />';
-    }
     var color = attrColor(character['属性']);
-    // 单字名(浔/翳)不放首字,否则徽章会和名字重复;留一个纯色块
-    var glyph = character.nickname.length > 1 ? character.nickname.charAt(0) : '';
-    return '<span class="' + cls + '" style="--chip:' + color + '">' + escapeHtml(glyph) + '</span>';
+    if (character.avatar) {
+      // 图片 404 / 加载失败时由 onAvatarError 原地换成徽章(不再只是把 img 删掉留个空位)
+      return '<img class="' + cls + '" src="' + escapeHtml(character.avatar) + '" alt="" loading="lazy"'
+        + ' data-chip="' + escapeHtml(color) + '" data-glyph="' + escapeHtml(chipGlyph(character)) + '" />';
+    }
+    return chipMarkup(cls, color, chipGlyph(character));
+  }
+
+  /** 头像图加载失败 → 原地换成属性色首字徽章(样式与无图分支一致)。
+   *  资源类 error 事件不冒泡,所以 bind() 里以捕获阶段挂在 document 上。 */
+  function onAvatarError(event) {
+    var img = event.target;
+    if (!img || img.tagName !== 'IMG') return;
+    if (!img.classList.contains('row-avatar') && !img.classList.contains('sug-avatar')) return;
+    var span = document.createElement('span');
+    span.className = img.className;
+    span.style.setProperty('--chip', img.getAttribute('data-chip') || '#9a97ad');
+    span.textContent = img.getAttribute('data-glyph') || '';
+    img.replaceWith(span);
   }
 
   /** 随机挑一张立绘(对局开始时确定并固定,避免重渲染时换图);无立绘返回 '' */
@@ -507,6 +538,8 @@
         else if ($('result-overlay').classList.contains('show')) hideResult();
       }
     });
+    // 头像图是动态插入的,统一在捕获阶段兜住资源加载失败(等价于每张图的 onerror,且不依赖内联属性)
+    document.addEventListener('error', onAvatarError, true);
 
     var input = $('guess-input');
     // 手动提交:输入必须与某个角色名/别名/英文名完全一致
