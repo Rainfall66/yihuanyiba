@@ -1,17 +1,19 @@
-// 环一把 · 角色数据库(《异环 Neverness to Everness》社区资料整理,截至 2026-09 的 1.4 版本)
+// 环一把 · 角色数据库(《异环 Neverness to Everness》社区资料整理,截至 2026-11 的 1.5 版本)
 // 数据来源: 异环BWIKI(wiki.biligame.com/yh) / 萌娘百科 / gamekee / 官方更新公告,详见 README
 //
 // 字段说明:
 //   nickname 角色名 / 属性 六种异能属性(光|灵|咒|暗|魂|相) / 稀有度 S|A
 //   所属 势力(细分组织;判定规则:E.T.D四队/E.T.D六队/收容二组 同属「异象管理局」,互猜算「接近」黄)
 //   弧盘适配 弧盘物态五类(固态|液态|气态|等离子|聚合) / 定位 输出|增益|生存 / 性别 男|女(异能者·零为「男/女」)
-//   获取 限定UP|常驻|免费 / 版本 实装版本(1.0 ~ 1.4)
-//   birthday 生日四位字符串 "MMDD","" = 未录入(异能者·零)
+//   获取 限定UP|常驻|免费 / 版本 实装版本(1.0 ~ 1.5)
+//   birthday 生日四位字符串 "MMDD","" = 未录入(异能者·零 / 明音凛 / Exe)
 //   alias 搜索别名(游戏内异能名) / english 官方英文名(仅联想)
 //   pinyin 全拼(角色名+别名,白藏额外并入 báicáng 异读) / pinyinAbbr 首字母缩写 —— 仅用于候选联想,不能直接提交
 //   avatar 头像图片路径(可选;为空时用属性色首字徽章代替,放入图片后自动切换为图片)
-//   可用 true=已实装、可作答案;false=仅存档(当前 24 名均已实装,字段保留以便后续版本停用角色)
+//   可用 true=已实装、可作答案;false=仅存档(当前 26 名,字段保留以便后续版本停用角色)
 //   ⚠️ 明音凛为 1.4 下半(2026-10-15 上池),按需求先纳入可猜池;其所属/生日为社区来源,可能随实装变动
+//   ⚠️ 曳尔沐为 1.5 上半(2026-11-05 上池);官方角色档案里异能名一栏写作「******」,未公开,故 alias 留空
+//   ⚠️ Exe 为 1.5 下半(2026-11-26 上池),同样先纳入可猜池;生日/异能名官方尚未公开,归入未录入
 
 window.YIHUANYIBA_CHARACTERS = [
  { id: 1,
@@ -469,5 +471,43 @@ window.YIHUANYIBA_CHARACTERS = [
   pinyinAbbr: "mylhxgz",
   avatar: "images/head-mingyinlin.webp",
   images: ["images/full-mingyinlin.webp"]
+ },
+ { id: 25,
+  nickname: "曳尔沐",
+  可用: true,
+  属性: "光",
+  稀有度: "S",
+  所属: "E.T.D六队",
+  弧盘适配: "固态",
+  定位: "增益",
+  性别: "女",
+  获取: "限定UP",
+  版本: "1.5",
+  birthday: "0903",
+  alias: "",
+  english: "ELYMS",
+  pinyin: "yiermu",
+  pinyinAbbr: "yem",
+  avatar: "images/head-yiermu.webp",
+  images: ["images/full-yiermu.webp"]
+ },
+ { id: 26,
+  nickname: "Exe",
+  可用: true,
+  属性: "暗",
+  稀有度: "S",
+  所属: "E.T.D六队",
+  弧盘适配: "等离子",
+  定位: "输出",
+  性别: "男",
+  获取: "限定UP",
+  版本: "1.5",
+  birthday: "",
+  alias: "",
+  english: "EXE",
+  pinyin: "exe",
+  pinyinAbbr: "exe",
+  avatar: "images/head-exe.webp",
+  images: ["images/full-exe.webp"]
  }
 ];
