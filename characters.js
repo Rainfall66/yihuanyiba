@@ -11,7 +11,7 @@
 //   pinyin 全拼(角色名+别名,白藏额外并入 báicáng 异读) / pinyinAbbr 首字母缩写 —— 仅用于候选联想,不能直接提交
 //   avatar 头像图片路径(可选;为空时用属性色首字徽章代替,放入图片后自动切换为图片)
 //   可用 true=已实装、可作答案;false=仅存档(当前 28 名,字段保留以便后续版本停用角色)
-//   ⚠️ 明音凛为 1.4 下半(2026-10-15 上池);所属 Star Sign、生日 5月27日 已按订正数据更新
+//   ⚠️ 明音凛为 1.4 下半(2026-10-15 上池);所属 Star Sign、生日 5月27日、异能名「空白之星」已按订正数据更新
 //   ⚠️ 残虹无所属(作者订正),所属留空 → 棋盘的「所属」列显示「-」,判定按未知灰处理
 //   ⚠️ 曳尔沐为 1.5 上半(2026-11-05 上池);官方角色档案里异能名一栏写作「******」,未公开,故 alias 留空
 //   ⚠️ Exe 为 1.5 下半(2026-11-26 上池),已补齐实装后资料:生日 12月9日、异能名「魔弹」,并更换官网正式头像与立绘
@@ -468,10 +468,10 @@ window.YIHUANYIBA_CHARACTERS = [
   获取: "限定UP",
   版本: "1.4",
   birthday: "0527",
-  alias: "和弦共振",
+  alias: "空白之星",
   english: "AKANE RIN",
-  pinyin: "mingyinlinhexianngongzhen",
-  pinyinAbbr: "mylhxgz",
+  pinyin: "mingyinlinkongbaizhixing",
+  pinyinAbbr: "mylkbzx",
   avatar: "images/head-mingyinlin.webp",
   images: ["images/full-mingyinlin.webp"]
  },
