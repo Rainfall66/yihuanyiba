@@ -1,20 +1,22 @@
-// 环一把 · 角色数据库(《异环 Neverness to Everness》社区资料整理,截至 2026-11 的 1.5 版本)
-// 数据来源: 异环BWIKI(wiki.biligame.com/yh) / 萌娘百科 / gamekee / 官方更新公告,详见 README
+// 环一把 · 角色数据库(《异环 Neverness to Everness》社区资料整理,截至 2026-12 的 1.6 版本)
+// 数据来源: 异环BWIKI(wiki.biligame.com/yh) / 萌娘百科 / ntestation / gamekee / 官方更新公告,详见 README
 //
 // 字段说明:
 //   nickname 角色名 / 属性 六种异能属性(光|灵|咒|暗|魂|相) / 稀有度 S|A
 //   所属 势力(细分组织;判定规则:E.T.D四队/E.T.D六队/收容二组 同属「异象管理局」,互猜算「接近」黄;"" = 无所属,对比按未知灰)
 //   弧盘适配 弧盘物态五类(固态|液态|气态|等离子|聚合) / 定位 输出|增益|生存 / 性别 男|女(异能者·零为「男/女」)
-//   获取 限定UP|常驻|免费 / 版本 实装版本(1.0 ~ 1.5)
-//   birthday 生日四位字符串 "MMDD","" = 未录入(异能者·零 / Exe)
+//   获取 限定UP|常驻|免费 / 版本 实装版本(1.0 ~ 1.6)
+//   birthday 生日四位字符串 "MMDD","" = 未录入(异能者·零 / 绘莉)
 //   alias 搜索别名(游戏内异能名) / english 官方英文名(仅联想)
 //   pinyin 全拼(角色名+别名,白藏额外并入 báicáng 异读) / pinyinAbbr 首字母缩写 —— 仅用于候选联想,不能直接提交
 //   avatar 头像图片路径(可选;为空时用属性色首字徽章代替,放入图片后自动切换为图片)
-//   可用 true=已实装、可作答案;false=仅存档(当前 26 名,字段保留以便后续版本停用角色)
+//   可用 true=已实装、可作答案;false=仅存档(当前 28 名,字段保留以便后续版本停用角色)
 //   ⚠️ 明音凛为 1.4 下半(2026-10-15 上池);所属 Star Sign、生日 5月27日 已按订正数据更新
 //   ⚠️ 残虹无所属(作者订正),所属留空 → 棋盘的「所属」列显示「-」,判定按未知灰处理
 //   ⚠️ 曳尔沐为 1.5 上半(2026-11-05 上池);官方角色档案里异能名一栏写作「******」,未公开,故 alias 留空
-//   ⚠️ Exe 为 1.5 下半(2026-11-26 上池),同样先纳入可猜池;生日/异能名官方尚未公开,归入未录入
+//   ⚠️ Exe 为 1.5 下半(2026-11-26 上池),已补齐实装后资料:生日 12月9日、异能名「魔弹」,并更换官网正式头像与立绘
+//   ⚠️ 妮夏为 1.6 上半(2026-12-17 上池);游戏内角色档案所属一栏写作「/」(无所属),所属留空 → 棋盘显示「-」,判定按未知灰处理
+//   ⚠️ 绘莉为 1.6 下半(2027-01-07 上池),沿用惯例先纳入可猜池;所属暂按剧情/设定填「柯德莱茵家族」,生日/异能名官方尚未公开,归入未录入
 
 window.YIHUANYIBA_CHARACTERS = [
  { id: 1,
@@ -503,12 +505,50 @@ window.YIHUANYIBA_CHARACTERS = [
   性别: "男",
   获取: "限定UP",
   版本: "1.5",
-  birthday: "",
-  alias: "",
+  birthday: "1209",
+  alias: "魔弹",
   english: "EXE",
-  pinyin: "exe",
-  pinyinAbbr: "exe",
+  pinyin: "exemodan",
+  pinyinAbbr: "exemd",
   avatar: "images/head-exe.webp",
   images: ["images/full-exe.webp"]
+ },
+ { id: 27,
+  nickname: "妮夏",
+  可用: true,
+  属性: "魂",
+  稀有度: "S",
+  所属: "",
+  弧盘适配: "固态",
+  定位: "输出",
+  性别: "女",
+  获取: "限定UP",
+  版本: "1.6",
+  birthday: "0402",
+  alias: "可塑性自我",
+  english: "NITSA",
+  pinyin: "nixiakesuxingziwo",
+  pinyinAbbr: "nxksxzw",
+  avatar: "images/head-nixia.webp",
+  images: ["images/full-nixia.webp"]
+ },
+ { id: 28,
+  nickname: "绘莉",
+  可用: true,
+  属性: "咒",
+  稀有度: "S",
+  所属: "柯德莱茵家族",
+  弧盘适配: "聚合",
+  定位: "生存",
+  性别: "女",
+  获取: "限定UP",
+  版本: "1.6",
+  birthday: "",
+  alias: "",
+  english: "ELLIE",
+  pinyin: "huili",
+  pinyinAbbr: "hl",
+  avatar: "images/head-huili.webp",
+  images: ["images/full-huili.webp"]
  }
 ];
